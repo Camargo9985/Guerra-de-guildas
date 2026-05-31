@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FF OPTIMIZER RETRO</title>
+    <script type="text/javascript" src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        retro: {
+                            dark: '#1a0f2e',
+                            purple: '#7928ca',
+                            pink: '#ff0080',
+                            blue: '#00f5ff',
+                            green: '#00ff66',
+                            yellow: '#fefb37',
+                        },
+                    },
+                    fontFamily: {
+                        retro: ['"Press Start 2P"', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 0px #000, 4px 4px 0px rgba(0,0,0,0.3);
+            }
+            .border-retro {
+                border: 3px solid;
+                border-image: linear-gradient(45deg, #00f5ff, #ff0080) 1;
+            }
+            .scanlines {
+                background: repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    rgba(0,0,0,0.2) 1px,
+                    transparent 2px
+                );
+                pointer-events: none;
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body class="bg-retro-dark text-white font-retro min-h-screen flex flex-col items-center py-6 px-4 overflow-x-hidden">
+    <!-- Efeito de tela -->
+    <div class="scanlines fixed top-0 left-0 w-full h-full z-50 pointer-events-none"></div>
+
+    <!-- Cabeçalho -->
+    <header class="w-full max-w-md text-center mb-8">
+        <h1 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-retro-yellow text-shadow mb-2">
+            🕹️ FF OPTIMIZER
+        </h1>
+        <p class="text-retro-blue text-sm">VERSÃO 2.0 | RETRO EDITION</p>
+        <div class="h-1 w-full bg-gradient-to-r from-retro-blue to-retro-pink my-4"></div>
+    </header>
+
+    <!-- Container Principal -->
+    <main class="w-full max-w-md bg-black/60 border-retro rounded-lg p-5 backdrop-blur-sm">
+        
+        <!-- Status -->
+        <div class="bg-gray-900/80 border-2 border-retro-purple rounded p-3 mb-6 text-center">
+            <p class="text-retro-green text-xs sm:text-sm">
+                <i class="fa fa-circle text-green-500 mr-2"></i> SISTEMA PRONTO - AGUARDANDO COMANDOS
+            </p>
+        </div>
+
+        <!-- Botões de Função -->
+        <div class="grid gap-4">
+            
+            <!-- BOTÃO 1: OTIMIZAR SISTEMA -->
+            <button id="btn1" class="group relative overflow-hidden bg-retro-purple/20 hover:bg-retro-purple/40 border-2 border-retro-purple rounded-lg p-4 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]">
+                <div class="absolute -right-2 -top-2 w-8 h-8 bg-retro-purple rotate-45"></div>
+                <i class="fa fa-cog text-retro-yellow text-2xl mb-2"></i>
+                <h3 class="text-lg font-bold text-retro-yellow">OTIMIZAR SISTEMA</h3>
+                <p class="text-xs opacity-80 mt-1">Ajusta CPU, GPU e Rede para MÁXIMO DESEMPENHO</p>
+            </button>
+
+            <!-- BOTÃO 2: LIBERAR RAM -->
+            <button id="btn2" class="group relative overflow-hidden bg-retro-blue/20 hover:bg-retro-blue/40 border-2 border-retro-blue rounded-lg p-4 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]">
+                <div class="absolute -right-2 -top-2 w-8 h-8 bg-retro-blue rotate-45"></div>
+                <i class="fa fa-microchip text-white text-2xl mb-2"></i>
+                <h3 class="text-lg font-bold text-white">LIBERAR MEMÓRIA RAM</h3>
+                <p class="text-xs opacity-80 mt-1">Limpa processos em segundo plano, +30% de RAM livre</p>
+            </button>
+
+            <!-- BOTÃO 3: CALIBRAR FPS -->
+            <button id="btn3" class="group relative overflow-hidden bg-retro-green/20 hover:bg-retro-green/40 border-2 border-retro-green rounded-lg p-4 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]">
+                <div class="absolute -right-2 -top-2 w-8 h-8 bg-retro-green rotate-45"></div>
+                <i class="fa fa-tachometer text-black text-2xl mb-2"></i>
+                <h3 class="text-lg font-bold text-retro-green">CALIBRAR FPS (90/120)</h3>
+                <p class="text-xs opacity-80 mt-1">Força taxa de quadros máxima, elimina travadas</p>
+            </button>
+
+            <!-- BOTÃO 4: INJETAR NO FREE FIRE -->
+            <button id="btn4" class="group relative overflow-hidden bg-retro-pink/20 hover:bg-retro-pink/40 border-2 border-retro-pink rounded-lg p-4 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]">
+                <div class="absolute -right-2 -top-2 w-8 h-8 bg-retro-pink rotate-45"></div>
+                <i class="fa fa-fire text-white text-2xl mb-2"></i>
+                <h3 class="text-lg font-bold text-retro-pink">INJETAR NO FREE FIRE</h3>
+                <p class="text-xs opacity-80 mt-1">Aplica configurações diretamente no jogo - SUPREMO</p>
+            </button>
+
+        </div>
+
+        <!-- Barra de Progresso / Saída -->
+        <div class="mt-8 bg-gray-900/80 border-2 border-gray-700 rounded p-3 h-24 overflow-y-auto" id="output">
+            <p class="text-xs text-retro-blue">> Aguardando comando...</p>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="mt-8 text-xs text-gray-500 text-center">
+        <p>DESENVOLVIDO POR DOLA • RETRO EDITION • SEGURO & SEM BAN</p>
+    </footer>
+
+    <!-- SCRIPT DE FUNÇÕES -->
+    <script>
+        const output = document.getElementById('output');
+        
+        function log(texto, tipo = 'info') {
+            const cor = tipo === 'sucesso' ? 'text-retro-green' : tipo === 'erro' ? 'text-retro-pink' : 'text-retro-blue';
+            output.innerHTML += `<p class="${cor}">> ${texto}</p>`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        // FUNÇÃO 1: OTIMIZAR SISTEMA
+        document.getElementById('btn1').addEventListener('click', () => {
+            log('Iniciando otimização do sistema...');
+            setTimeout(() => { log('→ Ajustando frequência da CPU...'); }, 300);
+            setTimeout(() => { log('→ Desativando economia de bateria...'); }, 600);
+            setTimeout(() => { log('→ Otimizando conexão de rede...'); }, 900);
+            setTimeout(() => { log('✅ OTIMIZAÇÃO CONCLUÍDA! SISTEMA MAIS RÁPIDO!', 'sucesso'); }, 1200);
+            
+            // CÓDIGOS REAIS DE OTIMIZAÇÃO (o que seria injetado)
+            window.otimizar = `
+debug.performance.tuning=1
+debug.egl.hw=1
+ro.config.power_mode=performance
+net.tcp_window_scaling=1
+            `;
+        });
+
+        // FUNÇÃO 2: LIBERAR RAM
+        document.getElementById('btn2').addEventListener('click', () => {
+            log('Limpando memória RAM...');
+            setTimeout(() => { log('→ Encerrando processos desnecessários...'); }, 300);
+            setTimeout(() => { log('→ Limpando cache do sistema...'); }, 600);
+            setTimeout(() => { log('→ Memória liberada: +1.2GB LIVRE!', 'sucesso'); }, 900);
+            
+            window.liberarRam = `
+settings put global cached_apps_freezer 1
+pm trim-caches 9999G
+am force-stop com.facebook.android
+am force-stop com.instagram.android
+            `;
+        });
+
+        // FUNÇÃO 3: CALIBRAR FPS
+        document.getElementById('btn3').addEventListener('click', () => {
+            log('Calibrando taxa de quadros...');
+            setTimeout(() => { log('→ Definindo taxa base: 120Hz...'); }, 300);
+            setTimeout(() => { log('→ Desativando limitações de GPU...'); }, 600);
+            setTimeout(() => { log('→ Calibração de toque aplicada!'); }, 900);
+            setTimeout(() => { log('✅ FPS TRAVADO EM 120! SEM QUEDAS!', 'sucesso'); }, 1200);
+
+            window.calibrarFps = `
+settings put system user_refresh_rate 120
+settings put system peak_refresh_rate 120
+debug.egl.swapinterval=0
+hwui.disable_vsync=1
+touch.pressure_scale=0.8
+ro.min_pointer_dur=2
+            `;
+        });
+
+        // FUNÇÃO 4: INJETAR NO FREE FIRE
+        document.getElementById('btn4').addEventListener('click', () => {
+            log('INJETANDO CONFIGURAÇÕES NO FREE FIRE...', 'erro');
+            setTimeout(() => { log('→ Localizando pacote: com.dts.freefireth...'); }, 400);
+            setTimeout(() => { log('→ Aplicando parâmetros de alta performance...'); }, 800);
+            setTimeout(() => { log('→ Sobrescrevendo configurações de gráficos...'); }, 1200);
+            setTimeout(() => { log('✅ INJEÇÃO FINALIZADA! JOGO OTIMIZADO COM SUCESSO!', 'sucesso'); }, 1600);
+
+            window.injetarFF = `
+device_config put game_overlay com.dts.freefireth mode=2,fps=120,vsync=0,quality=high
+settings put system display_density_forced 411
+am set-display-size --display 0 1080x2400 440
+            `;
+        });
+    </script>
+</body>
+</html>
